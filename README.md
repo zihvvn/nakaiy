@@ -1,46 +1,23 @@
-# Astro Starter Kit: Basics
+# Nakaiy · ނަކަތް
 
-```sh
-pnpm create astro@latest -- --template basics
-```
+A Dhivehi-first web calendar for the Maldives’ traditional Nakaiy seasons. See today’s Nakaiy in Maldives time, find out whether it falls in Iruvai or Hulhangu, and browse all 27 periods from an interactive timeline.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The calendar covers the Maldives. The climate figures are historical averages for the northern Maldives and may differ from current conditions.
 
-## 🚀 Project Structure
+## What you can do
 
-Inside of your Astro project, you'll see the following folders and files:
+- See the current Nakaiy, its date range, and how far through the period you are.
+- Select any period from the timeline, step through with Previous and Next, or return to Today.
+- Explore historical averages for temperature, rain, wind, sunshine, and cloud cover.
 
-```text
-/
-├── public/
-│   └── fonts/
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## How it’s built
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Astro generates the pages, React powers the interactive calendar, and Tailwind CSS styles the interface. The [calendar logic](src/lib/nakaiy.ts) and [historical climate figures](src/lib/nakaiy-climate.ts) live separately from the [dashboard](src/components/NakaiyDashboard.tsx).
 
-## 🧞 Commands
+## Data sources
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Source | Used for |
+| --- | --- |
+| [Elysian Maldives](https://elysianmaldives.com/nakaiy-monsoon-calendar/) | Traditional Nakaiy dates and monsoon groupings |
+| [Nakaiy Nevi](https://shaheeilyas.com/nakaiynevi/list/) | Cross-checking the date ranges, including October 31 |
+| [Maldives Meteorological Service](https://v2.meteorology.gov.mv/content/awareness/nakaiy) | Historical climate figures for the northern Maldives |
