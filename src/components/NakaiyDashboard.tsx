@@ -130,16 +130,16 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 						<p className="text-base text-muted-foreground">{formatDate(next.start, true)} އިން</p>
 					</CardHeader>
 					<CardContent className="px-4 pb-4 md:px-7 md:pb-7">
-						<Button className="h-11 w-full justify-between rounded-xl bg-slate-800 text-base font-semibold hover:bg-primary focus-visible:bg-primary" onClick={() => selectPeriod(next.start)}>
+						<Button className="h-11 w-full justify-between rounded-[8px] bg-slate-800 text-base font-semibold hover:bg-primary focus-visible:bg-primary" onClick={() => selectPeriod(next.start)}>
 							<span className="translate-y-0.5">ދެން އޮތް ނަކަތް ބަލާ</span>
 							<ArrowLeft aria-hidden="true" />
 						</Button>
 						<div className="mt-2 grid grid-cols-2 gap-2">
-							<Button variant="secondary" className="h-11 min-w-0 rounded-xl font-semibold" onClick={() => selectPeriod(getNakaiy(new Date(selected.start - dayLength)).start)}>
+							<Button variant="secondary" className="h-11 min-w-0 rounded-[8px] font-semibold" onClick={() => selectPeriod(getNakaiy(new Date(selected.start - dayLength)).start)}>
 								<ArrowRight aria-hidden="true" />
 								<span className="translate-y-0.5">ކުރީގެ ނަކަތް</span>
 							</Button>
-							<Button variant="secondary" className="h-11 min-w-0 rounded-xl font-semibold" onClick={() => {
+							<Button variant="secondary" className="h-11 min-w-0 rounded-[8px] font-semibold" onClick={() => {
 								setNow(Date.now());
 								setSelectedStart(null);
 							}}>
