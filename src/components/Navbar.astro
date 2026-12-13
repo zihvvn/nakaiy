@@ -1,0 +1,74 @@
+---
+import { Info } from 'lucide-react';
+import { buttonVariants } from './ui/button';
+
+const isInformation = Astro.url.pathname.replace(/\/$/, '') === '/information';
+---
+
+<header>
+	<nav aria-label="މައި މެނޫ">
+		<a class="brand" href="/" aria-current={isInformation ? undefined : 'page'}><span>ނަކަތް</span></a>
+		<a
+			class={buttonVariants({ variant: 'secondary', className: 'info-link h-9 px-3.5 font-normal' })}
+			href="/information/"
+			aria-current={isInformation ? 'page' : undefined}
+		>
+			<Info className="size-4" aria-hidden="true" />
+			<span class="translate-y-0.5">މަޢުލޫމާތު</span>
+		</a>
+	</nav>
+</header>
+
+<style>
+	header {
+		--nav-top: max(14px, env(safe-area-inset-top));
+		--nav-height: 52px;
+		block-size: calc(var(--nav-top) + var(--nav-height));
+	}
+
+	nav {
+		position: fixed;
+		z-index: 20;
+		inset-block-start: var(--nav-top);
+		inset-inline: 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		width: clamp(14rem, calc(50% - clamp(16px, 4vw, 32px)), 34rem);
+		max-width: calc(100% - 32px);
+		height: var(--nav-height);
+		margin-inline: auto;
+		padding-inline: 12px 10px;
+		border: 1px solid rgb(255 255 255 / 90%);
+		border-radius: 999px;
+		background: rgb(255 255 255 / 70%);
+		backdrop-filter: blur(16px) saturate(140%);
+	}
+
+	.info-link {
+		border-radius: 999px;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		height: 100%;
+		padding-inline: 8px;
+		border-radius: 999px;
+		color: inherit;
+		font-size: 28px;
+		font-weight: 600;
+		line-height: 1.4;
+		text-decoration: none;
+	}
+
+	.brand span {
+		transform: translateY(2px);
+	}
+
+	.brand:focus-visible {
+		outline: 2px solid var(--color-slate-600);
+		outline-offset: 2px;
+	}
+</style>

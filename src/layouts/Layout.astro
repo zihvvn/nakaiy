@@ -1,0 +1,105 @@
+---
+import Navbar from '../components/Navbar.astro';
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+}
+
+const { title = 'ނަކަތް' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="dv" dir="rtl" translate="no" class="notranslate">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no"
+		/>
+		<meta name="google" content="notranslate" />
+		<meta name="color-scheme" content="light" />
+		<meta name="theme-color" content="#f0f6f8" />
+		<meta name="generator" content={Astro.generator} />
+		<link
+			rel="preload"
+			href="/fonts/mvtyper.ttf"
+			as="font"
+			type="font/ttf"
+			crossorigin
+		/>
+		<title>{title}</title>
+	</head>
+	<body>
+		<Navbar />
+		<slot />
+	</body>
+</html>
+
+<script>
+	const preventZoom = (event: Event) => event.preventDefault();
+
+	document.addEventListener('gesturestart', preventZoom, { passive: false });
+	document.addEventListener('gesturechange', preventZoom, { passive: false });
+	document.addEventListener('wheel', (event) => {
+		if (event.ctrlKey || event.metaKey) event.preventDefault();
+	}, { passive: false });
+	document.addEventListener('keydown', (event) => {
+		if ((event.ctrlKey || event.metaKey) && ['+', '-', '=', '0'].includes(event.key)) {
+			event.preventDefault();
+		}
+	});
+</script>
+
+<style is:global>
+	@font-face {
+		font-family: 'MV Typewriter';
+		src: url('/fonts/mvtyper.ttf') format('truetype');
+		font-style: normal;
+		font-weight: 400;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: 'MV Typewriter';
+		src: url('/fonts/mvtypewriter-semibold.ttf') format('truetype');
+		font-style: normal;
+		font-weight: 600;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: 'MV Typewriter';
+		src: url('/fonts/mvtypebold.ttf') format('truetype');
+		font-style: normal;
+		font-weight: 700;
+		font-display: swap;
+	}
+
+	:root {
+		color-scheme: only light;
+		background-color: var(--color-slate-50);
+		color: var(--color-slate-800);
+		font-family: 'Inter Numbers', 'MV Typewriter', sans-serif;
+		font-synthesis: none;
+		touch-action: pan-x pan-y;
+	}
+
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		min-height: 100%;
+	}
+
+	body {
+		min-height: 100dvh;
+	}
+
+	button,
+	input,
+	select,
+	textarea {
+		font: inherit;
+	}
+</style>

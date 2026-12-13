@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NakaiyDashboard from '../components/NakaiyDashboard';
+---
+
+<Layout>
+	<NakaiyDashboard client:load initialTime={Date.now()} />
+</Layout>

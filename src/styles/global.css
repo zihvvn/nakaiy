@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@font-face {
+	font-family: "Inter Numbers";
+	src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	unicode-range: U+002B, U+002D-0039, U+003C, U+003E, U+00B0, U+2212;
+}
+
+@theme {
+	--color-slate-50: #f0f6f8;
+	--color-slate-100: #e6eff4;
+	--color-slate-200: #d4e4ec;
+	--color-slate-400: #7f9bab;
+	--color-slate-600: #3d5c6f;
+	--color-slate-700: #2c4758;
+	--color-slate-800: #1d3443;
+	--color-slate-900: #10222e;
+	--color-iruvai-track: #f2d8bb;
+	--color-iruvai-hover: #e9c5a0;
+	--color-iruvai: #a34f1e;
+	--color-hulhangu-track: #b8d2de;
+	--color-hulhangu-hover: #a2c2d1;
+	--color-hulhangu: #365f74;
+}
+
+@theme inline {
+	--color-background: var(--color-slate-50);
+	--color-foreground: var(--color-slate-800);
+	--color-card: #fff;
+	--color-card-foreground: var(--color-slate-800);
+	--color-primary: var(--color-slate-900);
+	--color-primary-foreground: #fff;
+	--color-secondary: var(--color-slate-200);
+	--color-secondary-foreground: var(--color-slate-800);
+	--color-muted: var(--color-slate-100);
+	--color-muted-foreground: var(--color-slate-700);
+	--color-accent: var(--color-slate-200);
+	--color-accent-foreground: var(--color-slate-800);
+	--color-border: var(--color-slate-200);
+	--color-input: var(--color-slate-200);
+	--color-ring: var(--color-slate-600);
+	--radius-lg: 0.75rem;
+	--radius-md: 0.625rem;
+}

@@ -1,0 +1,74 @@
+---
+import { ArrowUpLeft } from 'lucide-react';
+import { buttonVariants } from '../components/ui/button';
+import Layout from '../layouts/Layout.astro';
+
+const references = [
+	{
+		name: 'އެލިޒިއަން މޯލްޑިވްސް',
+		detail: 'ނަކަތުގެ ތާރީޚުތަކާއި ދެ މޫސުމަށް ބަހާފައިވާ ގޮތް',
+		href: 'https://elysianmaldives.com/nakaiy-monsoon-calendar/',
+	},
+	{
+		name: 'ނަކައި ނެވި',
+		detail: 'ނަކަތުގެ ތާރީޚުތައް އަޅާބަލައި ކަށަވަރުކުރުމަށް',
+		href: 'https://shaheeilyas.com/nakaiynevi/list/',
+	},
+	{
+		name: 'މޯލްޑިވްސް މީޓިއޮރޮލޮޖިކަލް ސަރވިސް',
+		detail: 'އުތުރުގެ ފާއިތުވި މޫސުމުގެ އެވަރެޖުތައް',
+		href: 'https://v2.meteorology.gov.mv/content/awareness/nakaiy',
+	},
+];
+---
+
+<Layout title="މަޢުލޫމާތު | ނަކަތް">
+	<main class="mx-auto max-w-6xl px-4 pt-7 pb-12 leading-[1.85] text-foreground sm:px-8 sm:pt-12">
+		<article class="rounded-[1.75rem] bg-card p-4 md:p-9">
+			<h1 class="mb-4 text-3xl font-bold sm:text-4xl">ނަކަތާ ބެހޭ</h1>
+			<div class="max-w-3xl space-y-4 text-muted-foreground">
+				<p>
+					ނަކަތަކީ ދިވެހިން އަހަރުގެ މޫސުން އަދި ކަނޑުގެ ހާލަތު ފާހަގަ ކުރުމަށް ޒަމާންސުރެ ބޭނުންކުރި ތަރުތީބެކެވެ.
+					ނަކަތުގެ މަޢުލޫމާތު ދިވެހިން އެއް ތަނަކުން ފަސޭހައިން ބެލޭނެ ގޮތެއް ހެދުމަށް މި ވެބްސައިޓު ތައްޔާރުކުރީއެވެ.
+				</p>
+				<p>
+					މިތަނުން މިހާރުގެ ނަކަތާއި އެ ނަކަތް ހިމެނޭ މޫސުން ބަލާލެވޭނެއެވެ.
+					ކަލަންޑަރުން ނަކަތެއް ހޮވައި ފެށޭ އަދި ނިމޭ ތާރީޚުތައް ވެސް ބަލާލެވޭނެއެވެ.
+					ދައްކާ މޫސުމުގެ އަދަދުތަކަކީ އުތުރުގެ ފާއިތުވި ރެކޯޑުތަކުގެ އެވަރެޖުތަކެކެވެ. އެއީ މިހާރުގެ މޫސުމުގެ ފޯކާސްޓެއް ނޫނެވެ.
+				</p>
+			</div>
+		</article>
+
+		<section class="mt-4 rounded-[1.75rem] bg-card p-4 md:p-9" aria-labelledby="references">
+			<h2 id="references" class="mb-4 text-xl font-semibold">މަސްދަރުތައް</h2>
+			<ul class="grid gap-2.5">
+				{references.map(({ name, detail, href }) => (
+					<li>
+						<a
+							href={href}
+							class="flex items-center justify-between gap-4 rounded-2xl bg-muted px-4 py-3 transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+						>
+							<span class="min-w-0">
+								<span class="block font-semibold">{name}</span>
+								<span class="block text-sm text-muted-foreground">{detail}</span>
+							</span>
+							<ArrowUpLeft className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+						</a>
+					</li>
+				))}
+			</ul>
+		</section>
+
+		<div class="mt-5">
+			<a
+				href="https://t.me/zihvvn"
+				class={buttonVariants({ className: 'h-11 rounded-xl bg-slate-800 px-4 text-base font-semibold hover:bg-primary focus-visible:bg-primary' })}
+			>
+				<svg viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true">
+					<path d="m2.1 11.1 18.1-7c.9-.35 1.7.22 1.45 1.43l-3.1 14.6c-.22 1.03-.83 1.28-1.68.8l-4.7-3.48-2.28 2.2c-.25.25-.46.46-.96.46l.35-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.64 14.1l-4.63-1.44c-1-.32-1.02-1 .09-1.56Z" />
+				</svg>
+				<span class="translate-y-0.5">ޚިޔާލެއް ހުށަހަޅާ</span>
+			</a>
+		</div>
+	</main>
+</Layout>
