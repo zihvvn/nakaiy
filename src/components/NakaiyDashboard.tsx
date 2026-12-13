@@ -50,6 +50,7 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 	const selected = selectedStart === null ? current : getNakaiy(new Date(selectedStart));
 	const isCurrent = selected.start === current.start;
 	const isIruvai = selected.season === 'iruvai';
+	const completedDays = isCurrent ? selected.day - 1 : selected.end < current.today ? selected.length : 0;
 	const crossesYear = new Date(selected.start).getUTCFullYear() !== new Date(selected.end).getUTCFullYear();
 	const dateRange = `${formatDate(selected.start, crossesYear)} އިން ${formatDate(selected.end, crossesYear)} އަށް`;
 	const cycle = getNakaiyCycle(selected.start);
@@ -77,7 +78,7 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 
 			<div className="grid gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
 				<Card className="min-w-0 rounded-[1.75rem] border-0 bg-card py-0 shadow-none">
-					<CardContent className="grid flex-1 items-center gap-6 p-4 sm:grid-cols-[minmax(0,1fr)_auto] md:p-9">
+					<CardContent className="grid flex-1 items-center gap-6 p-4 md:grid-cols-[minmax(0,1fr)_auto] md:p-9">
 						<div className="min-w-0" aria-live="polite" aria-atomic="true">
 							<p className="text-lg text-muted-foreground">{isCurrent ? 'މިހާރުގެ ނަކަތް' : 'ނަކަތް'}</p>
 							<h1 className="my-2 text-[clamp(2.5rem,6vw,4.8rem)] leading-[1.48] font-bold [overflow-wrap:anywhere]">
@@ -91,28 +92,32 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 								{selected.monsoon} މޫސުން
 							</Badge>
 						</div>
-						<div className="relative mx-auto grid size-36 place-items-center text-center sm:size-40">
-							<svg viewBox="0 0 160 160" className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
-								<circle cx="80" cy="80" r="75" fill="none" strokeWidth="9.5" className={isIruvai ? 'stroke-iruvai-track' : 'stroke-slate-200'} />
-								{isCurrent && (
-									<circle
-										cx="80"
-										cy="80"
-										r="75"
-										fill="none"
-										strokeWidth="9.5"
-										strokeLinecap="round"
-										pathLength="100"
-										strokeDasharray={selected.day < selected.length ? `${100 * selected.day / selected.length} 100` : undefined}
-										transform="rotate(-90 80 80)"
-										className={isIruvai ? 'stroke-iruvai' : 'stroke-hulhangu'}
-									/>
-								)}
+						<div className="flex min-w-0 items-center justify-start gap-3 md:flex-col md:justify-center md:gap-2">
+							<svg
+								viewBox="0 0 160 160"
+								className={`pointer-events-none size-28 shrink-0 min-[360px]:size-32 md:size-40 ${isIruvai ? 'text-iruvai' : 'text-hulhangu'}`}
+								aria-hidden="true"
+							>
+								{Array.from({ length: selected.length }, (_, index) => {
+									const isToday = isCurrent && index === completedDays;
+									const remainingFill = isIruvai ? 'fill-iruvai-track' : 'fill-hulhangu-track';
+									const beadStyle = index < completedDays ? 'fill-current' : remainingFill;
+
+									return (
+										<circle
+											key={index}
+											cx="80"
+											cy="9"
+											r="6.5"
+											transform={`rotate(${360 * index / selected.length} 80 80)`}
+											className={isToday ? 'fill-none stroke-current stroke-2' : beadStyle}
+										/>
+									);
+								})}
 							</svg>
-							<div className="grid place-content-center leading-relaxed">
-								<span className="text-sm text-muted-foreground">{isCurrent ? 'ނަކަތުގެ ދުވަސް' : 'ނަކަތުގެ ދިގުމިން'}</span>
-								<span className="text-[2.75rem] leading-tight tabular-nums">{isCurrent ? selected.day : selected.length}</span>
-								<span className="text-sm text-muted-foreground">{isCurrent ? `ޖުމްލަ ${selected.length} ދުވަސް` : 'ދުވަސް'}</span>
+							<div className="grid min-w-0 text-start text-sm leading-relaxed tabular-nums md:text-center">
+								{isCurrent && <span>{`ނަކަތުގެ ${selected.day} ވަނަ ދުވަސް`}</span>}
+								<span className="text-muted-foreground">{`ޖުމްލަ ${selected.length} ދުވަސް`}</span>
 							</div>
 						</div>
 					</CardContent>
