@@ -4,45 +4,5 @@ import NakaiyDashboard from '../components/NakaiyDashboard';
 ---
 
 <Layout>
-	<script is:inline>
-		if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			const root = document.documentElement;
-			root.classList.add('home-preparing');
-
-			const reveal = () => {
-				window.clearTimeout(fallback);
-				root.classList.replace('home-preparing', 'home-revealed');
-			};
-			const fallback = window.setTimeout(reveal, 500);
-
-			document.addEventListener('DOMContentLoaded', () => {
-				document.fonts.ready.then(reveal, reveal);
-			}, { once: true });
-		}
-	</script>
 	<NakaiyDashboard client:load initialTime={Date.now()} />
 </Layout>
-
-<style is:global>
-	@media (prefers-reduced-motion: no-preference) {
-		.home-preparing main {
-			opacity: 0;
-		}
-
-		.home-revealed main {
-			animation: home-reveal 360ms ease-out both;
-		}
-
-		@keyframes home-reveal {
-			from {
-				opacity: 0;
-				filter: blur(5px);
-			}
-
-			to {
-				opacity: 1;
-				filter: none;
-			}
-		}
-	}
-</style>

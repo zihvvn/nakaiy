@@ -32,6 +32,22 @@ const { title = 'ނަކަތް' } = Astro.props;
 	</head>
 	<body>
 		<Navbar />
+		<script is:inline>
+			if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				const root = document.documentElement;
+				root.classList.add('page-preparing');
+
+				const reveal = () => {
+					window.clearTimeout(fallback);
+					root.classList.replace('page-preparing', 'page-revealed');
+				};
+				const fallback = window.setTimeout(reveal, 500);
+
+				document.addEventListener('DOMContentLoaded', () => {
+					document.fonts.ready.then(reveal, reveal);
+				}, { once: true });
+			}
+		</script>
 		<slot />
 	</body>
 </html>
@@ -101,5 +117,26 @@ const { title = 'ނަކަތް' } = Astro.props;
 	select,
 	textarea {
 		font: inherit;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.page-preparing main {
+			opacity: 0;
+		}
+
+		.page-revealed main {
+			animation: page-reveal 360ms ease-out both;
+		}
+
+		@keyframes page-reveal {
+			from {
+				opacity: 0;
+				filter: blur(5px);
+			}
+
+			to {
+				opacity: 1;
+				filter: none;
+			}
+		}
 	}
 </style>
