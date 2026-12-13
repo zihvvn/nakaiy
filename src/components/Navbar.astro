@@ -1,5 +1,5 @@
 ---
-import { Info } from 'lucide-react';
+import { Info } from '@keyline-icons/react/duotone';
 import { buttonVariants } from './ui/button';
 
 const isInformation = Astro.url.pathname.replace(/\/$/, '') === '/information';
@@ -13,7 +13,7 @@ const isInformation = Astro.url.pathname.replace(/\/$/, '') === '/information';
 			href="/information/"
 			aria-current={isInformation ? 'page' : undefined}
 		>
-			<Info className="size-4" aria-hidden="true" />
+			<Info className="size-icon" aria-hidden="true" />
 			<span class="translate-y-0.5">މަޢުލޫމާތު</span>
 		</a>
 	</nav>

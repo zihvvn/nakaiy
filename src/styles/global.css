@@ -10,6 +10,7 @@
 }
 
 @theme {
+	--spacing-icon: 1.25rem;
 	--color-slate-50: #f0f6f8;
 	--color-slate-100: #e6eff4;
 	--color-slate-200: #d4e4ec;

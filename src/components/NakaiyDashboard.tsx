@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import {
-	ArrowLeft, ArrowRight, CalendarDays, Cloud, Droplets, Info, Sun, Thermometer,
-	ThermometerSnowflake, Wind,
-} from 'lucide-react';
+	CalendarDays, CircleArrowLeft, CircleArrowRight, CloudRain, Clouds, Droplets, Info, Sun,
+	Thermometer, ThermometerSnowflake, Windsock,
+} from '@keyline-icons/react/duotone';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -50,6 +50,7 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 	const selected = selectedStart === null ? current : getNakaiy(new Date(selectedStart));
 	const isCurrent = selected.start === current.start;
 	const isIruvai = selected.season === 'iruvai';
+	const MonsoonIcon = isIruvai ? Sun : CloudRain;
 	const completedDays = isCurrent ? selected.day - 1 : selected.end < current.today ? selected.length : 0;
 	const crossesYear = new Date(selected.start).getUTCFullYear() !== new Date(selected.end).getUTCFullYear();
 	const dateRange = `${formatDate(selected.start, crossesYear)} އިން ${formatDate(selected.end, crossesYear)} އަށް`;
@@ -60,9 +61,9 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 		{ icon: Thermometer, label: 'ދުވާލުގެ ހޫނުމިން', value: climate.high.toFixed(1), unit: '°C' },
 		{ icon: ThermometerSnowflake, label: 'ރޭގަނޑުގެ ހޫނުމިން', value: climate.low?.toFixed(1), unit: '°C' },
 		{ icon: Droplets, label: 'ވާރޭ', value: climate.rain, unit: 'މިލިމީޓަރު' },
-		{ icon: Wind, label: 'ވައި', value: climate.wind, unit: 'ގަޑިއަކު މޭލު' },
+		{ icon: Windsock, label: 'ވައި', value: climate.wind, unit: 'ގަޑިއަކު މޭލު' },
 		{ icon: Sun, label: 'އިރުއަލި', value: climate.sun, unit: 'ގަޑިއިރު' },
-		{ icon: Cloud, label: 'ވިލާ', value: `${climate.cloud}/8` },
+		{ icon: Clouds, label: 'ވިލާ', value: `${climate.cloud}/8` },
 	];
 
 	function selectPeriod(start: number) {
@@ -72,8 +73,8 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 	return (
 		<main className="mx-auto max-w-6xl px-4 pt-7 pb-12 leading-[1.85] text-foreground sm:px-8 sm:pt-12" dir="rtl">
 			<div className="mb-4 flex items-center gap-2.5 text-base text-muted-foreground">
-				<CalendarDays className="size-4" aria-hidden="true" />
-				<time dateTime={new Date(current.today).toISOString().slice(0, 10)}>{formatDate(current.today, true)}</time>
+				<CalendarDays className="size-icon shrink-0" aria-hidden="true" />
+				<time className="translate-y-0.5" dateTime={new Date(current.today).toISOString().slice(0, 10)}>{formatDate(current.today, true)}</time>
 			</div>
 
 			<div className="grid gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
@@ -88,8 +89,8 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 								{dateRange}
 							</p>
 							<Badge variant="secondary" className={`mt-5 gap-2 rounded-full px-3 py-1 text-sm font-normal ${isIruvai ? 'bg-iruvai-track text-iruvai' : 'text-hulhangu'}`}>
-								<span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
-								{selected.monsoon} މޫސުން
+								<MonsoonIcon className="shrink-0" aria-hidden="true" />
+								<span className="translate-y-px">{selected.monsoon} މޫސުން</span>
 							</Badge>
 						</div>
 						<div className="flex min-w-0 items-center justify-start gap-3 md:flex-col md:justify-center md:gap-2">
@@ -132,11 +133,11 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 					<CardContent className="px-4 pb-4 md:px-7 md:pb-7">
 						<Button className="h-11 w-full justify-between rounded-[8px] bg-slate-800 text-base font-semibold hover:bg-primary focus-visible:bg-primary" onClick={() => selectPeriod(next.start)}>
 							<span className="translate-y-0.5">ދެން އޮތް ނަކަތް ބަލާ</span>
-							<ArrowLeft aria-hidden="true" />
+							<CircleArrowLeft aria-hidden="true" />
 						</Button>
 						<div className="mt-2 grid grid-cols-2 gap-2">
 							<Button variant="secondary" className="h-11 min-w-0 rounded-[8px] font-semibold" onClick={() => selectPeriod(getNakaiy(new Date(selected.start - dayLength)).start)}>
-								<ArrowRight aria-hidden="true" />
+								<CircleArrowRight aria-hidden="true" />
 								<span className="translate-y-0.5">ކުރީގެ ނަކަތް</span>
 							</Button>
 							<Button variant="secondary" className="h-11 min-w-0 rounded-[8px] font-semibold" onClick={() => {
@@ -159,7 +160,7 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 					<dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
 						{metrics.map(({ icon: Icon, label, value, unit }) => (
 							<div key={label} className="flex min-w-0 flex-col gap-1 rounded-2xl bg-secondary p-3 sm:p-4">
-								<Icon className="mb-1 size-[1.15rem] text-slate-600" aria-hidden="true" />
+								<Icon className="mb-1 size-icon text-slate-600" aria-hidden="true" />
 								<dt className="text-base text-muted-foreground">{label}</dt>
 								<dd className="flex flex-wrap items-baseline gap-x-1.5">
 									{value === undefined ? (
@@ -217,7 +218,7 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 				</CardContent>
 			</Card>
 			<p className="mt-4 flex items-start gap-2.5 px-1 text-sm leading-[1.9] text-muted-foreground">
-				<Info className="mt-1 size-4 shrink-0" aria-hidden="true" />
+				<Info className="mt-1 size-icon shrink-0" aria-hidden="true" />
 				<span>
 					މިތަނުގައި ދައްކާ މޫސުމުގެ އަދަދުތަކަކީ ފާއިތުވި ރެކޯޑުތަކުގެ އެވަރެޖުތަކެކެވެ.
 					އެ އަދަދުތައް މިހާރުގެ މޫސުމާ ތަފާތުވެދާނެ އަދި މަޢުލޫމާތުގައި ކުށް ހުރެދާނެއެވެ.
