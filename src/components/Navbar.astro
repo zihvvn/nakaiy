@@ -1,21 +1,24 @@
 ---
-import { Info } from '@keyline-icons/react/duotone';
+import { CalendarDays, Info } from '@keyline-icons/react/duotone';
 import { buttonVariants } from './ui/button';
 
-const isInformation = Astro.url.pathname.replace(/\/$/, '') === '/information';
+const page = Astro.url.pathname.replace(/\/$/, '') || '/';
+const linkClass = buttonVariants({ variant: 'secondary', className: 'nav-link h-8 gap-1.5 font-normal transition-colors' });
 ---
 
 <header>
 	<nav aria-label="މައި މެނޫ">
-		<a class="brand" href="/" aria-current={isInformation ? undefined : 'page'}><span>ނަކަތް</span></a>
-		<a
-			class={buttonVariants({ variant: 'secondary', className: 'info-link h-8 px-3.5 font-normal' })}
-			href="/information/"
-			aria-current={isInformation ? 'page' : undefined}
-		>
-			<Info className="size-icon" aria-hidden="true" />
-			<span class="translate-y-0.5">މަޢުލޫމާތު</span>
-		</a>
+		<a class="brand" href="/" aria-current={page === '/' ? 'page' : undefined}><span>ނަކަތް</span></a>
+		<div class="flex items-center gap-1.5">
+			<a class={linkClass} href="/calendar/" aria-current={page === '/calendar' ? 'page' : undefined}>
+				<CalendarDays className="size-icon" aria-hidden="true" />
+				<span class="translate-y-0.5">ކަލަންޑަރު</span>
+			</a>
+			<a class={linkClass} href="/information/" aria-current={page === '/information' ? 'page' : undefined}>
+				<Info className="size-icon" aria-hidden="true" />
+				<span class="translate-y-0.5">މަޢުލޫމާތު</span>
+			</a>
+		</div>
 	</nav>
 </header>
 
@@ -34,8 +37,8 @@ const isInformation = Astro.url.pathname.replace(/\/$/, '') === '/information';
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 12px;
-		width: clamp(14rem, calc(50% - clamp(16px, 4vw, 32px)), 34rem);
+		gap: 6px;
+		width: clamp(19rem, calc(50% - clamp(16px, 4vw, 32px)), 34rem);
 		max-width: calc(100% - 32px);
 		height: var(--nav-height);
 		margin-inline: auto;
@@ -46,18 +49,24 @@ const isInformation = Astro.url.pathname.replace(/\/$/, '') === '/information';
 		backdrop-filter: blur(16px) saturate(140%);
 	}
 
-	.info-link {
+	.nav-link {
 		border-radius: 999px;
+		padding-inline: clamp(7px, calc(3vw - 3px), 14px);
+	}
+
+	.nav-link[aria-current='page'] {
+		background: var(--color-primary);
+		color: var(--color-primary-foreground);
 	}
 
 	.brand {
 		display: flex;
 		align-items: center;
 		height: 100%;
-		padding-inline: 8px;
+		padding-inline: 5px;
 		border-radius: 999px;
 		color: inherit;
-		font-size: 28px;
+		font-size: clamp(24px, 4vw, 28px);
 		font-weight: 600;
 		line-height: 1.4;
 		text-decoration: none;

@@ -66,6 +66,40 @@ export function getNakaiyCycle(selectedStart: number) {
 	return starts.filter(({ start }) => start >= cycleStart && start < cycleEnd);
 }
 
+export function getCalendarMonths(year: number) {
+	const starts = [year - 1, year, year + 1].flatMap(getStarts);
+
+	return months.map((name, month) => {
+		const start = Date.UTC(year, month, 1);
+		const end = Date.UTC(year, month + 1, 1);
+		const periodsInMonth = starts.slice(0, -1).flatMap((period, index) => {
+			const first = Math.max(start, period.start);
+			const next = Math.min(end, starts[index + 1].start);
+			if (first >= next) return [];
+
+			return [{
+				...period,
+				firstDay: new Date(first).getUTCDate(),
+				lastDay: new Date(next - dayLength).getUTCDate(),
+			}];
+		});
+
+		return {
+			name,
+			start,
+			weekday: new Date(start).getUTCDay(),
+			periods: periodsInMonth,
+			days: periodsInMonth.flatMap((period) =>
+				Array.from({ length: period.lastDay - period.firstDay + 1 }, (_, index) => ({
+					day: period.firstDay + index,
+					name: period.name,
+					season: period.season,
+				})),
+			),
+		};
+	});
+}
+
 export function getNakaiy(now = new Date()) {
 	const [day, month, year] = maldivesDate.format(now).split('/').map(Number);
 	// Use UTC timestamps as civil day numbers after finding today's date in the Maldives.

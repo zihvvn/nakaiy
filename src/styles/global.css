@@ -11,6 +11,7 @@
 
 @theme {
 	--spacing-icon: 1.25rem;
+	--animate-day-ripple: day-ripple 2.6s ease-out infinite;
 	--color-slate-50: #f0f6f8;
 	--color-slate-100: #e6eff4;
 	--color-slate-200: #d4e4ec;
@@ -21,10 +22,24 @@
 	--color-slate-900: #10222e;
 	--color-iruvai-track: #f2d8bb;
 	--color-iruvai-hover: #e9c5a0;
+	--color-iruvai-today: #dfb488;
 	--color-iruvai: #a34f1e;
 	--color-hulhangu-track: #b8d2de;
 	--color-hulhangu-hover: #a2c2d1;
+	--color-hulhangu-today: #91b6c8;
 	--color-hulhangu: #365f74;
+
+	@keyframes day-ripple {
+		from {
+			transform: scale(1);
+			opacity: 0.55;
+		}
+
+		70%, to {
+			transform: scale(2.15);
+			opacity: 0;
+		}
+	}
 }
 
 @theme inline {

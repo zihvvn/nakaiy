@@ -1,0 +1,8 @@
+---
+import NakaiyCalendar from '../components/NakaiyCalendar.tsx';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="ނަކަތުގެ ކަލަންޑަރު | ނަކަތް">
+	<NakaiyCalendar client:load initialTime={Date.now()} />
+</Layout>

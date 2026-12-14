@@ -101,7 +101,7 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 						<div className="flex min-w-0 items-center justify-start gap-3 md:flex-col md:justify-center md:gap-2">
 							<svg
 								viewBox="0 0 160 160"
-								className={`pointer-events-none size-28 shrink-0 min-[360px]:size-32 md:size-40 ${isIruvai ? 'text-iruvai' : 'text-hulhangu'}`}
+								className={`pointer-events-none size-28 shrink-0 overflow-visible min-[360px]:size-32 md:size-40 ${isIruvai ? 'text-iruvai' : 'text-hulhangu'}`}
 								aria-hidden="true"
 							>
 								{Array.from({ length: selected.length }, (_, index) => {
@@ -110,14 +110,19 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 									const beadStyle = index < completedDays ? 'fill-current' : remainingFill;
 
 									return (
-										<circle
-											key={index}
-											cx="80"
-											cy="9"
-											r="6.5"
-											transform={`rotate(${360 * index / selected.length} 80 80)`}
-											className={isToday ? 'fill-none stroke-current stroke-2' : beadStyle}
-										/>
+										<g key={index} transform={`rotate(${360 * index / selected.length} 80 80)`}>
+											{isToday && (
+												<circle
+													cx="80"
+													cy="9"
+													r="6.5"
+													strokeWidth="1.25"
+													vectorEffect="non-scaling-stroke"
+													className="origin-center fill-none stroke-current opacity-0 [transform-box:fill-box] motion-safe:animate-day-ripple"
+												/>
+											)}
+											<circle cx="80" cy="9" r="6.5" className={isToday ? 'fill-none stroke-current stroke-2' : beadStyle} />
+										</g>
 									);
 								})}
 							</svg>
