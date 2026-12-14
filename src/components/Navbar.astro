@@ -9,7 +9,7 @@ const isInformation = Astro.url.pathname.replace(/\/$/, '') === '/information';
 	<nav aria-label="މައި މެނޫ">
 		<a class="brand" href="/" aria-current={isInformation ? undefined : 'page'}><span>ނަކަތް</span></a>
 		<a
-			class={buttonVariants({ variant: 'secondary', className: 'info-link h-9 px-3.5 font-normal' })}
+			class={buttonVariants({ variant: 'secondary', className: 'info-link h-8 px-3.5 font-normal' })}
 			href="/information/"
 			aria-current={isInformation ? 'page' : undefined}
 		>

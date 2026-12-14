@@ -70,6 +70,11 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 		setSelectedStart(start === current.start ? null : start);
 	}
 
+	function resetToToday() {
+		setNow(Date.now());
+		setSelectedStart(null);
+	}
+
 	return (
 		<main className="mx-auto max-w-6xl px-4 pt-7 pb-12 leading-[1.85] text-foreground sm:px-8 sm:pt-12" dir="rtl">
 			<div className="mb-4 flex items-center gap-2.5 text-base text-muted-foreground">
@@ -88,7 +93,7 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 							<p className="text-muted-foreground">
 								{dateRange}
 							</p>
-							<Badge variant="secondary" className={`mt-5 gap-2 rounded-full px-3 py-1 text-sm font-normal ${isIruvai ? 'bg-iruvai-track text-iruvai' : 'text-hulhangu'}`}>
+							<Badge variant="secondary" className={`mt-5 gap-2 rounded-full px-3 py-1 text-sm font-normal ${isIruvai ? 'bg-iruvai-track' : 'bg-slate-200'}`}>
 								<MonsoonIcon className="shrink-0" aria-hidden="true" />
 								<span className="translate-y-px">{selected.monsoon} މޫސުން</span>
 							</Badge>
@@ -131,19 +136,16 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 						<p className="text-base text-muted-foreground">{formatDate(next.start, true)} އިން</p>
 					</CardHeader>
 					<CardContent className="px-4 pb-4 md:px-7 md:pb-7">
-						<Button className="h-11 w-full justify-between rounded-[8px] bg-slate-800 text-base font-semibold hover:bg-primary focus-visible:bg-primary" onClick={() => selectPeriod(next.start)}>
+						<Button className="h-10 w-full justify-between rounded-[8px] text-base font-semibold" onClick={() => selectPeriod(next.start)}>
 							<span className="translate-y-0.5">ދެން އޮތް ނަކަތް ބަލާ</span>
 							<CircleArrowLeft aria-hidden="true" />
 						</Button>
 						<div className="mt-2 grid grid-cols-2 gap-2">
-							<Button variant="secondary" className="h-11 min-w-0 rounded-[8px] font-semibold" onClick={() => selectPeriod(getNakaiy(new Date(selected.start - dayLength)).start)}>
+							<Button variant="secondary" className="h-10 min-w-0 rounded-[8px] font-semibold" onClick={() => selectPeriod(getNakaiy(new Date(selected.start - dayLength)).start)}>
 								<CircleArrowRight aria-hidden="true" />
 								<span className="translate-y-0.5">ކުރީގެ ނަކަތް</span>
 							</Button>
-							<Button variant="secondary" className="h-11 min-w-0 rounded-[8px] font-semibold" onClick={() => {
-								setNow(Date.now());
-								setSelectedStart(null);
-							}}>
+							<Button variant="secondary" className="h-10 min-w-0 rounded-[8px] font-semibold" onClick={resetToToday}>
 								<span className="translate-y-0.5">މިއަދު</span>
 							</Button>
 						</div>
@@ -160,7 +162,7 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 					<dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
 						{metrics.map(({ icon: Icon, label, value, unit }) => (
 							<div key={label} className="flex min-w-0 flex-col gap-1 rounded-2xl bg-secondary p-3 sm:p-4">
-								<Icon className="mb-1 size-icon text-slate-600" aria-hidden="true" />
+								<Icon className="mb-1 size-icon text-muted-foreground" aria-hidden="true" />
 								<dt className="text-base text-muted-foreground">{label}</dt>
 								<dd className="flex flex-wrap items-baseline gap-x-1.5">
 									{value === undefined ? (
@@ -179,8 +181,11 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 			</Card>
 
 			<Card className="mt-4 gap-4 rounded-[1.75rem] border-0 bg-card py-4 shadow-none md:py-7">
-				<CardHeader className="block px-4 md:px-7">
+				<CardHeader className="flex flex-wrap items-center justify-between gap-3 px-4 md:px-7">
 					<h2 id="nakaiy-timeline" className="text-xl font-semibold">ނަކަތުގެ ކަލަންޑަރު</h2>
+					<Button variant="secondary" className="h-10 rounded-[8px] font-semibold" onClick={resetToToday}>
+						<span className="translate-y-0.5">މިއަދު</span>
+					</Button>
 				</CardHeader>
 				<CardContent className="px-4 md:px-7">
 					<nav aria-labelledby="nakaiy-timeline" className="grid gap-3 md:grid-cols-[1fr_2fr] md:gap-1.5">
@@ -212,7 +217,7 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 						))}
 					</nav>
 					<p className="mt-3 flex flex-wrap items-baseline gap-x-3 text-sm text-muted-foreground" aria-live="polite">
-						<span className={`font-semibold ${isIruvai ? 'text-iruvai' : 'text-hulhangu'}`}>{selected.name}</span>
+						<span className="font-semibold text-foreground">{selected.name}</span>
 						<span>{dateRange}</span>
 					</p>
 				</CardContent>
@@ -221,7 +226,7 @@ export default function NakaiyDashboard({ initialTime }: { initialTime: number }
 				<Info className="mt-1 size-icon shrink-0" aria-hidden="true" />
 				<span>
 					މިތަނުގައި ދައްކާ މޫސުމުގެ އަދަދުތަކަކީ ފާއިތުވި ރެކޯޑުތަކުގެ އެވަރެޖުތަކެކެވެ.
-					އެ އަދަދުތައް މިހާރުގެ މޫސުމާ ތަފާތުވެދާނެ އަދި މަޢުލޫމާތުގައި ކުށް ހުރެދާނެއެވެ.
+					އެ އަދަދުތައް މިހާރުގެ މޫސުމާ ތަފާތުވެދާނެ, އަދި މަޢުލޫމާތުގައި ކުށް ހުރެދާނެއެވެ.
 				</span>
 			</p>
 		</main>
